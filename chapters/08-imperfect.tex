@@ -1,0 +1,48 @@
+\chapter{Imperfect Information and Equilibrium Refinements}\label{ch:imperfect}
+\section{Information sets and recall}\index{information set}
+An information set groups decision nodes that a player cannot distinguish. All nodes in it must have the same feasible actions. In a game of perfect recall, the player has not forgotten their previous actions or information. Simultaneous play can be represented sequentially by making the second player unable to observe the first decision. The arrows in the tree express chronology, not necessarily information.
+\begin{center}
+\begin{tikzpicture}[level distance=1.7cm, sibling distance=4.8cm,edge from parent/.style={draw,-{Stealth}},every node/.style={font=\small}]
+\node[circle,draw] {1}
+ child {node[circle,draw] (a) {2}
+ child[sibling distance=2cm] {node {$(1,-1)$} edge from parent node[left] {H}}
+ child[sibling distance=2cm] {node {$(-1,1)$} edge from parent node[right] {T}}
+ edge from parent node[left] {H}}
+ child {node[circle,draw] (b) {2}
+ child[sibling distance=2cm] {node {$(-1,1)$} edge from parent node[left] {H}}
+ child[sibling distance=2cm] {node {$(1,-1)$} edge from parent node[right] {T}}
+ edge from parent node[right] {T}};
+\draw[dashed,thick,teal] (a)--(b);
+\node[above,teal] at ($(a)!0.5!(b)$) {Player 2's information set};
+\end{tikzpicture}
+
+\small Extensive representation of simultaneous matching pennies. Player 2 cannot condition on H versus T.
+\end{center}
+\section{Mixed versus behavioral strategies}\index{behavioral strategy}
+A mixed strategy randomizes over complete plans, perhaps correlating decisions at different information sets. A behavioral strategy specifies a local probability distribution at each information set; randomization is fresh at each reached set. Kuhn's theorem \cite{kuhn} establishes realization equivalence between mixed and behavioral strategies in finite games with perfect recall: for each mixed strategy a behavioral strategy produces the same distribution over terminal histories against any fixed opponents, and conversely. Perfect recall is essential. A player who forgets an earlier action may be unable to reconstruct the intended correlations using behavioral randomization.
+
+For example, a player moves at node A and later, after choosing left, moves at node B. A mixed strategy assigns $1/2$ to plan (left, up) and $1/2$ to (right, down). At A, the behavioral equivalent selects left with probability $1/2$; conditional on reaching B via left, the player selects up with probability 1. No hidden coin need be remembered beyond the action history.
+\section{Beliefs and sequential rationality}\index{sequential rationality}
+An assessment consists of behavioral strategies and beliefs $\mu_I$ over the nodes within every information set $I$. If an information set is reached with positive probability, Bayes' rule gives each node's conditional probability. Sequential rationality means the chosen continuation maximizes expected utility at each information set given beliefs and opponents' continuations.
+\begin{example}[A partly observed chance draw]
+Chance chooses state G with probability $3/4$ and B with $1/4$. A decision maker observes only whether a test says positive. The test has probabilities $\Pp(+|G)=2/3$ and $\Pp(+|B)=1/3$. At the positive information set,
+\[
+\Pp(G|+)=\frac{(3/4)(2/3)}{(3/4)(2/3)+(1/4)(1/3)}=6/7.
+\]
+An action yielding 2 in G and $-5$ in B gives conditional payoff $(12-5)/7=1$. A safe action yields 0; choose the risky action after positive. After negative the posterior is $(1/4)/(1/4+1/6)=3/5$, and the risky payoff is $6/5-2=-4/5$, so choose safe.
+\end{example}
+\section{Why subgame perfection can be weak}\index{sequential equilibrium}
+An information set with multiple nodes may prevent any nontrivial proper subgame. Then every Nash equilibrium is SPE although some contain unreasonable behavior at information sets never reached in equilibrium. Perfect Bayesian equilibrium (PBE), in a common textbook formulation, requires sequential rationality everywhere and beliefs updated by Bayes' rule whenever possible. Different sources impose different off-path restrictions; we state the version used explicitly in signaling games.
+Sequential equilibrium \cite{krepswilson} requires sequential rationality and consistency: the assessment must be a limit of completely mixed behavioral profiles and their Bayes beliefs. Completely mixed means every available action has positive probability (chance with zero-probability branches can be removed). This adds a discipline to off-path beliefs that weak PBE may not impose.
+
+\begin{example}[Limit beliefs]
+At an unreached information set, two possible histories have equal prior probabilities and are reached after trembles of respective probabilities $\epsilon$ and $2\epsilon$. Conditional belief at the first history is $1/3$, even as both reaching probabilities vanish. Replacing $2\epsilon$ by $\epsilon^2$ gives a limiting belief of 1. Off-path beliefs therefore depend on how completely mixed profiles approach the proposed equilibrium. Consistency must be checked across all information sets jointly, not by freely selecting a separate tremble rate at each node.
+\end{example}
+\lab{Draw a two-stage game in which a player does not observe an earlier decision. Write the normal form, then solve it. Explain why choosing an action independently at each hidden node is not a legal strategy.}
+\section{Exercises}
+\begin{exercise}Represent a simultaneous coordination game as an extensive form with one two-node information set.\end{exercise}
+\begin{exercise}Explain why that information set cannot start a proper subgame.\end{exercise}
+\begin{exercise}In the chance-draw example, compute the ex ante payoff from acting optimally after each signal.\end{exercise}
+\begin{exercise}Give a mixed plan and behavioral realization-equivalent strategy in a perfect-recall tree.\end{exercise}
+\begin{exercise}Calculate the limiting posterior if histories have priors $1/4,3/4$ and tremble probabilities $4\epsilon,\epsilon$.\end{exercise}
+\begin{exercise}Compare Nash, SPE and sequential equilibrium. Which restrictions are added?\end{exercise}

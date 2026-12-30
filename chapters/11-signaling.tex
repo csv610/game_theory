@@ -1,0 +1,37 @@
+\chapter{Signaling, Screening, and Asymmetric Information}\label{ch:signaling}
+\section{Informed and uninformed players}\index{signaling game}
+In a signaling game, an informed sender observes its type, chooses a message or costly action, and an uninformed receiver observes the message before choosing a response. The receiver's beliefs may be altered by what the sender does. A separating strategy assigns distinct messages to types; pooling assigns the same message; semi-separating allows overlapping randomization.
+\section{A worked educational signaling model}\index{separating equilibrium}
+In a stylized model inspired by Spence \cite{spence}, suppose workers are high productivity H with probability $1/2$, or low L otherwise. Productivity is 8 or 4. Choose a credential $e\in\{0,1\}$, with cost $c_H=1$ or $c_L=5$. Two competitive employers are represented in reduced form by a wage rule equaling expected productivity conditional on the credential. Assume education itself does not change output, wages are risk-neutral competitive bids, and workers maximize wage minus credential cost.
+
+In a separating candidate H chooses credential and L does not. Bayes' rule gives $w(1)=8$, $w(0)=4$. H earns $8-1=7$ versus 4 if mimicking L. L earns 4 versus $8-5=3$ if mimicking H. Both incentive constraints hold. This is an equilibrium of the reduced-form model. Productivity differences are maintained assumptions, not evidence that human education is merely signaling.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Type & Payoff without credential & Payoff with credential\\
+\midrule
+H & 4 & 7\\
+L & 4 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+For generalized wage gap $w_H-w_L$, separation with high signal requires $c_H\leq w_H-w_L\leq c_L$. Strict inequalities yield strict incentive compatibility. This single-crossing structure makes signaling cheaper for the high type.
+\section{Pooling and off-path beliefs}\index{pooling equilibrium}
+Could both types choose $e=0$? The on-path competitive wage is 6. At the unused credential, let the receiver's belief of H be $\mu$; then $w(1)=4+4\mu$. H would deviate if $3+4\mu>6$, i.e. $\mu>3/4$; L never benefits because the credential costs 5. For $\mu\leq3/4$ both types are willing to pool. Weak PBE permits these off-path beliefs, with wage equal to expected productivity everywhere. Pooling may be vulnerable to refinements: since only H could benefit from a sufficiently favorable response to a credential, the intuitive criterion can rule out such pessimistic beliefs in the standard signaling setup, subject to its precise conditions.
+\section{Screening with a menu}\index{screening}
+Instead of passively receiving signals, an uninformed principal can design choices to elicit private types. Consider two customers with valuations $v_L=4,v_H=8$ per unit of quality q. A menu offers $(q_L,p_L)=(1,4)$ and $(q_H,p_H)=(2,12)$; utility is $vq-p$, with outside option 0. Low type gets 0 from the low option and $8-12=-4$ from high. High gets 4 from low and $16-12=4$ from high. The design satisfies weak incentive compatibility and individual rationality. If high should strictly prefer high, reduce $p_H$ slightly while retaining $p_H>8$.
+In general, constraints are
+\[
+v_iq_i-p_i\geq v_iq_j-p_j,\qquad v_iq_i-p_i\geq0.
+\]
+Adding the two incentive inequalities gives $(v_H-v_L)(q_H-q_L)\geq0$, hence $q_H\geq q_L$ for ordered valuations. This monotonicity is an important necessity for truthful selection.
+\section{Adverse selection}\index{adverse selection}
+Quality uncertainty can alter the set of market participants. Suppose a fraction $\lambda$ of secondhand items has quality H, buyer values $v_H,v_L$, and seller reservation values $r_H,r_L$. A pooled competitive risk-neutral price is $\lambda v_H+(1-\lambda)v_L$ only if both types are willing to sell at it. If the pooled price is below $r_H$, high-quality sellers leave. Buyers must update the participant mix; the resulting price may fall to $v_L$. Trade with both qualities might be efficient if $v_H>r_H$ and $v_L>r_L$, yet asymmetric information can prevent it. This is a stylized version of Akerlof's lemons argument \cite{akerlof}.
+\lab{Enumerate a grid of credential costs $(c_H,c_L)$ and mark the regions satisfying the separating inequalities. Then vary the prior and compute pooling wages and off-path deviation thresholds.}
+\section{Exercises}
+\begin{exercise}Calculate the separating and pooling wages in the credential model.\end{exercise}
+\begin{exercise}If credential costs change to 3 and 3, is the proposed separation feasible?\end{exercise}
+\begin{exercise}Find all off-path high-type beliefs supporting pooling at zero when the prior of H is $1/4$.\end{exercise}
+\begin{exercise}For the screening menu, calculate utilities of both types from both options.\end{exercise}
+\begin{exercise}Prove the monotonicity of assigned quality directly from incentive constraints.\end{exercise}
+\begin{exercise}With $\lambda=1/2,v_H=10,v_L=4,r_H=8,r_L=2$, analyze the pooled market and the remaining low-quality market.\end{exercise}

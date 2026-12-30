@@ -1,0 +1,46 @@
+\chapter{Matching Markets and Social Choice}\label{ch:matching}
+\section{Matching without prices}\index{stable matching}
+A college-admissions market or a project-placement market may allocate positions according to preferences rather than payments. In the simplest one-to-one model, two equal-sized sets A and B have complete strict preferences over the other side, and all partners are acceptable. A matching pairs each member of A with exactly one member of B. A blocking pair is an unmatched pair who both prefer each other to their current partners. A stable matching has no blocking pair.
+\section{Deferred acceptance}\index{deferred acceptance}
+In proposer-oriented deferred acceptance, free A members propose to their highest-ranked B member not previously tried. Each B member holds its favorite offer among the new and previously held offers, rejecting the rest. Rejected proposers continue until all matches are held. No proposal is repeated; with n proposers and n receivers there are at most $n^2$ proposals. Under complete strict lists and equal sizes, no proposer can exhaust its list unmatched: every receiver would have already received and retained a proposal, impossible while fewer than n proposers are held.
+\begin{theorem}[Gale--Shapley stability \cite{galey}]
+Deferred acceptance produces a stable matching under the stated assumptions.
+\end{theorem}
+\begin{proof}
+Suppose $(a,b)$ blocks the final matching. Because a prefers b to its final partner, a proposed to b earlier and was rejected (immediately or after being held). Receiver b only trades up as offers arrive, hence b's final partner is preferred to a. This contradicts blocking.
+\end{proof}
+\begin{example}[Three placements]
+Proposers $a_1,a_2,a_3$ have rankings $b_1>b_2>b_3$, $b_1>b_3>b_2$, $b_2>b_1>b_3$. Receivers' rankings are $b_1:a_2>a_1>a_3$, $b_2:a_1>a_3>a_2$, $b_3:a_3>a_2>a_1$. In the first proposals, $a_1,a_2$ propose to $b_1$, $a_3$ to $b_2$. $b_1$ holds $a_2$ and rejects $a_1$. Next $a_1$ proposes to $b_2$, displacing $a_3$. Then $a_3$ tries $b_1$ and is rejected, finally proposing to $b_3$. Final matches are $(a_1,b_2),(a_2,b_1),(a_3,b_3)$. Check the six unmatched pairs to verify stability.
+\end{example}
+The proposer-optimality theorem says each proposer obtains its best partner among all stable matchings; proposer-side truthful ranking is a dominant strategy in the standard one-to-one model with fixed receiver preferences (the non-proposing side may manipulate). Capacities, unacceptable partners, ties and distributional objectives require careful extensions. Stability is defined relative to submitted preferences, not an external definition of fairness.
+\section{Voting: aggregating preferences}\index{Condorcet winner}
+In social choice, alternatives are ranked by voters and a rule chooses a winner or collective ranking. Plurality uses first-place counts. Borda count for m alternatives awards $m-1,m-2,\ldots,0$ according to position. A Condorcet winner defeats every other alternative in a pairwise majority contest, if one exists.
+\begin{example}[A majority cycle]
+Three voters rank
+\[
+A>B>C,\qquad B>C>A,\qquad C>A>B.
+\]
+A defeats B by two votes to one; B defeats C by two to one; C defeats A by two to one. The majority relation cycles and has no Condorcet winner. All three alternatives have Borda score 3. A deterministic rule could break the tie, but the tie-break is an additional choice.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle,draw,minimum size=9mm}]
+\node (A) at (0,2) {A};
+\node (B) at (2,0) {B};
+\node (C) at (-2,0) {C};
+\draw[very thick,navy,-{Stealth}] (A)--(B);
+\draw[very thick,navy,-{Stealth}] (B)--(C);
+\draw[very thick,navy,-{Stealth}] (C)--(A);
+\end{tikzpicture}
+
+\small Direction indicates pairwise majority victory.
+\end{center}
+\section{Impossibility and manipulation}\index{Arrow theorem}
+Arrow's theorem states that with at least three alternatives and unrestricted individual strict ordinal rankings, no social welfare function producing a complete transitive collective ordering can simultaneously satisfy unanimity (Pareto), independence of irrelevant alternatives and non-dictatorship \cite{arrow}. This concerns aggregation of rankings, not all possible voting systems. The Gibbard--Satterthwaite theorem addresses strategic reporting: with at least three feasible winners, unrestricted strict preferences and a deterministic onto social choice rule, strategy-proofness implies dictatorship. Restricting preferences (for example, single-peakedness) or allowing other structures can escape specific assumptions.
+\lab{Implement proposer-oriented matching with the supplied \texttt{code/collective.py}. Swap sides to explore different stable outcomes. Use \texttt{condorcet} and \texttt{borda} on the majority cycle and an example with four alternatives.}
+\section{Exercises}
+\begin{exercise}Execute the three-placement example by hand and list each rejection.\end{exercise}
+\begin{exercise}Prove the $n^2$ proposal bound.\end{exercise}
+\begin{exercise}Find a two-by-two market with two stable matchings.\end{exercise}
+\begin{exercise}For rankings $A>B>C,A>C>B,B>C>A$, compute plurality, Borda, and pairwise contests.\end{exercise}
+\begin{exercise}Explain which Arrow assumptions are implicated by the majority cycle.\end{exercise}
+\begin{exercise}Suggest an institutional consideration not captured by stable one-to-one matching.\end{exercise}

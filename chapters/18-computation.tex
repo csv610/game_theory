@@ -1,0 +1,40 @@
+\chapter{Computational Game Theory and Research Projects}\label{ch:computation}
+\section{From a question to an algorithm}
+A computational game model should identify its representation, numerical assumptions, solution concept, algorithm and correctness certificate. A small finite game can be represented by payoff arrays; a tree by nested nodes; a cooperative game by a subset-to-worth dictionary. Huge games often need compact representations, sampling or approximations. Model design and algorithm design are separate: correctly solving an inappropriate model is not useful.
+\section{Pure equilibria by enumeration}\index{enumeration}
+An n-player game with $m_i$ strategies has $M=\prod_i m_i$ profiles. At each profile, check each player's $m_i$ pure deviations, giving a direct worst-case cost $O(M\sum_i m_i)$ payoff comparisons with constant-time lookup. For two-player matrices one can precompute all row/column maxima in $O(mn)$ operations and enumerate equilibrium intersections efficiently. The output itself may be large. Keep ties rather than arbitrarily selecting one maximum.
+\section{Support enumeration for two players}\index{support enumeration}
+For payoff matrices A and B, guess supports I and J for row and column. Seek probability vectors p,q, with strict positivity on their supports and zero elsewhere, and scalars $u,v$ satisfying
+\[
+(Aq)_i=u\ (i\in I),\quad (Aq)_i\le u\ (i\notin I),
+\]
+\[
+(p^TB)_j=v\ (j\in J),\quad (p^TB)_j\le v\ (j\notin J).
+\]
+Also require probabilities summing to one. This is a linear feasibility problem for a fixed support pair, including strict support conditions. There are $(2^m-1)(2^n-1)$ nonempty support pairs. A solver using nonsingular equal-sized supports is convenient for generic games but incomplete for degenerate games; arbitrary supports and feasibility handling are necessary for general correctness. The companion code solves pure and fully mixed nonsingular $2\times2$ cases and explicitly detects degenerate interior equations rather than claiming to enumerate continua.
+\section{Numerical versus exact arithmetic}\index{exact arithmetic}
+A payoff difference of $10^{-10}$ can be strategically important if represented exactly. With floating-point values, specify absolute and relative tolerance and scaling; classify ties cautiously. Fractions offer exact arithmetic for rational inputs but their numerator and denominator lengths may grow. Even an algorithm that uses rational arithmetic for small examples does not scale to arbitrarily large matrix games.
+
+\begin{example}[Verification certificate]
+For a proposed pair $(p,q)$, compute $\epsilon_1=\max_i(Aq)_i-p^TAq$ and $\epsilon_2=\max_j(p^TB)_j-p^TBq$. If both nonnegative numbers vanish, the profile is equilibrium; otherwise their maximum is the smallest additive $\epsilon$ satisfying the Nash deviation inequalities. For the asymmetric coordination game, $p=2/3,q=1/3$ gives both zero. An approximate candidate $p=q=1/2$ yields row expectation $(4+2)/4=1.5$, best row payoff 2 and regret $0.5$; column likewise has regret $0.5$. This is a weak approximation, not an exact equilibrium.
+\end{example}
+\section{Computational complexity}\index{PPAD}
+An equilibrium existence proof does not necessarily imply polynomial-time computation. Finding a Nash equilibrium in general rational two-player finite games is PPAD-complete under standard search formulations \cite{chen}. PPAD is a class of total search problems with solutions guaranteed by a parity argument on an implicitly represented directed graph. Complete here is a complexity classification, not a theorem that polynomial-time algorithms are impossible. Contrast exact computation of two-player zero-sum equilibrium via linear programming and pure enumeration of explicitly represented two-player games. Large compact games may be hard even to evaluate.
+
+\section{Applications and research proposals}\index{price of anarchy}
+\textbf{Routing.} Generate networks with latency functions and compare pure equilibrium costs to system-optimal costs. Define price of anarchy as worst equilibrium social cost divided by optimal cost when costs are nonnegative and optimum positive. In a two-route nonatomic model, total demand 1, latency $c_A(x)=x$, $c_B=1$, all flow on A is equilibrium with cost 1; total cost for A-flow x is $x^2+1-x$, minimized at $x=1/2$ with cost $3/4$. The ratio is $4/3$. Distinguish infinitesimal agents from the finite route games of Chapter~\ref{ch:nash}.
+
+\textbf{AI multi-agent evaluation.} Build an iterated game dataset with a fixed seed and record agent prompts or rules, actions, payoffs, regret and violations of intended behavior. Compare policies under identical opponents and random seeds; separate strategic adaptation from improvements due to different information. Do not infer human preferences or reasoning just from a policy's equilibrium proximity.
+
+\textbf{Procurement.} Simulate auctions with independent values and then correlated values. Measure revenue, efficiency and risk sensitivity. Keep the data-generating process and bidder model transparent. A simulation is a numerical experiment under explicit assumptions rather than proof of a universal institutional result.
+
+\section{Research reproducibility}
+Each experiment should publish assumptions, equations, seed, environment, source code, benchmark outcomes, deviations from the benchmark, limitations and a clear definition of performance. Use unit tests on hand-solvable examples, edge cases and conservation properties. For stochastic estimates, report independent trials and standard errors; for approximation, report certificates. Avoid claiming equilibrium from convergence of a single statistic or a fixed iteration count.
+\lab{Choose one research question above. Produce a three-page report containing a model, a mathematical deduction, an experiment with at least two parameter settings, and a failure case. Start from the reproducible programs and tests in the companion and extend only after establishing a baseline.}
+\section{Exercises}
+\begin{exercise}Derive the direct enumeration complexity for three players with four strategies each.\end{exercise}
+\begin{exercise}Write the support inequalities for a candidate with row support $\{1,2\}$ and column support $\{1,3\}$ in a $3\times3$ game.\end{exercise}
+\begin{exercise}Calculate both regrets for the $p=q=1/2$ coordination candidate.\end{exercise}
+\begin{exercise}Generalize the routing example to constant latency $c_B=k$, $0<k<1$. Find equilibrium flow and optimum.\end{exercise}
+\begin{exercise}Describe why finding a pure equilibrium and finding a mixed equilibrium can differ computationally.\end{exercise}
+\begin{exercise}Design a test protocol comparing simulated auction revenue with the analytic benchmark; specify a criterion for sampling error.\end{exercise}

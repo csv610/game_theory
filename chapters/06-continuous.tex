@@ -1,0 +1,54 @@
+\chapter{Continuous Strategies and Market Competition}\label{ch:continuous}
+\section{Optimization with continuous choices}\index{continuous strategy}
+Many strategic choices are quantities, investments or prices rather than a few discrete labels. We retain the equilibrium definition over feasible sets $S_i\subseteq\R^d$. A differentiable objective on an interval has a stationary condition for an interior maximum, but stationary points need not be maxima; check concavity and boundaries.
+\begin{proposition}
+If each $u_i$ is concave and differentiable in a scalar action on a closed interval $[l_i,h_i]$, a best response is characterized by derivative zero in the interior, derivative $\leq0$ at the lower bound, or derivative $\geq0$ at the upper bound (with the trivial singleton case treated separately).
+\end{proposition}
+\begin{proof}
+For a concave differentiable function the graph lies below each tangent line. A derivative satisfying the stated sign makes the tangent at the candidate at least as high there as at any other feasible choice. Conversely, a maximizer cannot have a feasible direction of strictly positive directional derivative.
+\end{proof}
+\section{Cournot quantity competition}\index{Cournot competition}
+Two firms produce a homogeneous product with inverse demand $P(Q)=a-bQ$, where $Q=q_1+q_2$, $b>0$ and marginal cost $c<a$. Use nonnegative outputs and the linear inverse-demand model as a local market approximation, allowing the algebraic extension for excessive production. Firm $i$ has payoff
+\[
+\pi_i=(a-c-bq_i-bq_j)q_i.
+\]
+Its first derivative is $a-c-2bq_i-bq_j$; second derivative is $-2b<0$. Hence
+\[
+\BR_i(q_j)=\max\left\{0,\frac{a-c-bq_j}{2b}\right\}.
+\]
+An interior fixed point gives $q_1=q_2=(a-c)/(3b)$. No equilibrium can have one firm's output zero: the positive firm's best response to zero is $(a-c)/(2b)$, which gives the zero-output firm a positive incentive to produce. Thus the equilibrium is unique.
+\begin{example}[A numerical market]
+Take $a=100$, $b=1$, $c=10$. Both firms produce 30, price is 40, each earns 900. A joint-profit-maximizing monopolist would produce total 45, price 55, total profit 2025. Cournot's total production is greater, price lower and industry profit 1800. Under linear demand and transferable monetary surplus, consumer surplus at Cournot is $(100-40)60/2=1800$. Total surplus is 3600, less than the competitive benchmark at $P=c$ with quantity 90 and surplus 4050.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[x=0.075cm,y=0.075cm]
+\draw[-{Stealth}] (0,0)--(98,0) node[right]{$q_1$};
+\draw[-{Stealth}] (0,0)--(0,98) node[above]{$q_2$};
+\draw[navy,very thick] (0,90)--(45,0);
+\draw[teal,very thick] (0,45)--(90,0);
+\node[navy] at (49,70){$q_1=\BR_1(q_2)$};
+\node[teal] at (68,38){$q_2=\BR_2(q_1)$};
+\draw[dotted] (30,0)--(30,30)--(0,30);
+\fill (30,30) circle(2pt);
+\node[below] at (30,0){30};\node[left] at (0,30){30};
+\node[above right] at (30,30){$(30,30)$};
+\end{tikzpicture}
+
+\small Best responses intersect at the Cournot equilibrium; axis segments beyond the intercepts also belong to the nonnegative best-response graphs.
+\end{center}
+\section{Many firms and comparative statics}\index{comparative statics}
+With $n$ identical firms, the interior symmetric first-order equation becomes $a-c-b(n+1)q_i=0$. Thus total output is $n(a-c)/[b(n+1)]$ and profit per firm is $(a-c)^2/[b(n+1)^2]$. In this model price approaches marginal cost as $n$ grows. Different cost structures, capacity constraints and differentiated products can change this conclusion.
+
+\section{Bertrand price competition}\index{Bertrand competition}
+Suppose two identical firms have unlimited capacity, constant cost $c$, and prices $p_i\geq c$. All buyers purchase from the cheaper firm (split evenly for ties), and demand $D(p)>0$ on prices below a choke price $\bar p>c$. Assume continuous demand on $[c,\bar p]$ and zero demand above. At $(c,c)$ neither can raise price profitably because it loses buyers, and reducing price is infeasible. At equal prices above c with positive demand, a slight undercut wins the full market and increases profit by continuity. At unequal prices where the cheaper firm earns positive profit, the other can undercut it profitably; if the cheaper price equals c, the cheaper firm can raise its price slightly while remaining cheaper and obtain positive profit. If both sell nothing, one can choose a profitable price between c and the choke price. Thus the unique pure equilibrium under these assumptions is $(c,c)$. This stark result depends crucially on homogeneous products, capacities and costs.
+
+\section{Strategic complements, substitutes and dynamics}\index{strategic substitutes}
+Cournot best responses slope downward (strategic substitutes). In other models an opponent's higher action raises your optimal action (strategic complements). Simultaneous best-response iteration can oscillate; it is not the definition of equilibrium. In the symmetric interior Cournot model the map has slope $-1/2$ in the single symmetric quantity, so errors shrink by a factor $1/2$. In the two-dimensional map, clipping at zero is nonexpansive, giving a contraction in the maximum norm. This convergence result is model-specific.
+\lab{Use the exact Cournot solver in \texttt{code/markets.py}. Compare $n=1,2,4,10$ and plot output, price and profits against n. Derive the asymmetric-cost candidate and check positivity rather than blindly using an interior formula.}
+\section{Exercises}
+\begin{exercise}Compute two-firm equilibrium when $a=80,b=2,c=20$.\end{exercise}
+\begin{exercise}Derive the symmetric equilibrium for n firms and evaluate its price limit.\end{exercise}
+\begin{exercise}With unequal costs $c_1,c_2$, solve the two interior first-order conditions. When is the solution feasible?\end{exercise}
+\begin{exercise}Explain why the Bertrand proof can fail with binding capacity constraints.\end{exercise}
+\begin{exercise}In the numerical market, compute total surplus for joint monopoly.\end{exercise}
+\begin{exercise}Give a differentiable payoff whose stationary point is a minimum and explain the danger of solving only first-order conditions.\end{exercise}

@@ -1,0 +1,56 @@
+\chapter{Repeated Games, Cooperation, and Reputation}\label{ch:repeated}
+\section{Histories and discounting}\index{discount factor}
+A repeated game plays the same stage game at multiple dates. A strategy is a contingent plan based on the history of observed stage play. Here assume perfect public monitoring and no change in stage payoffs. In an infinite horizon, a common discount factor $0\leq\delta<1$ gives normalized payoff
+\[
+(1-\delta)\sum_{t=0}^{\infty}\delta^t u_i(s^t).
+\]
+Normalization makes a constant stream worth exactly its stage payoff. A higher discount factor means future payoffs matter more; it is not the same thing as altruism.
+\section{Finite repetition}\index{finite repeated game}
+If the stage game has a unique Nash equilibrium, finite repetition with observable actions has a unique subgame-perfect outcome path consisting of that equilibrium at every date; indeed continuation behavior must be the stage equilibrium after every history. The last date has no future incentives. Working backward, the known equilibrium continuation at later dates does not depend on the current action, so only the immediate stage payoff matters. If the stage game has multiple equilibria, promises of different credible future equilibria may support other current outcomes, so the uniqueness assumption is essential.
+\section{Infinite repetition and trigger strategies}\index{grim trigger}
+Use a prisoner's dilemma with payoffs
+\[
+\begin{array}{c|cc}
+ &C&D\\\hline
+ C&(R,R)&(S,T)\\
+ D&(T,S)&(P,P)
+\end{array},
+\qquad T>R>P>S.
+\]
+Grim trigger cooperates initially and as long as nobody has defected; after any defection, play D forever. A player following the cooperative path earns normalized $R$. Defecting once earns $(1-\delta)T+\delta P$. No profitable deviation from cooperation requires
+\[
+R\geq (1-\delta)T+\delta P
+\iff \delta\geq\frac{T-R}{T-P}.
+\]
+After punishment begins, D is a stage best response against D, so punishment is credible. Because payoffs are bounded, discounted and publicly observed, checking one-shot deviations at every history suffices for SPE in this setting (the infinite-horizon extension follows by approximating any profitable deviation by a finite one).
+\begin{example}[The patience threshold]
+Suppose $T=5,R=3,P=1,S=0$. Cooperation is supportable by grim trigger precisely when $\delta\geq1/2$. At $\delta=0.8$ cooperation is worth 3, while deviating gives $0.2\cdot5+0.8\cdot1=1.8$. At $\delta=0.3$ deviating yields 3.8. This is an incentive comparison, not a prediction that people always use grim trigger.
+\end{example}
+\section{Forgiveness and noise}\index{imperfect monitoring}
+A fixed punishment lasting k periods can restore cooperation after errors. If defection is followed by k periods of D before returning to C, compare unnormalized values:
+\[
+\frac R{1-\delta}\quad\text{and}\quad
+T+\sum_{t=1}^{k}\delta^t P+
+\frac{\delta^{k+1}R}{1-\delta}.
+\]
+Subtracting yields the cooperation condition
+\[
+T-R\leq(R-P)\frac{\delta(1-\delta^k)}{1-\delta}.
+\]
+During punishment, specify whether any unexpected action resets the punishment clock. With no reset and a prisoner's dilemma, D is optimal against D, so the punishment path is credible. The condition is weaker as k grows (cooperation is easier to sustain). Noisy monitoring complicates the argument: punishments may be mistakenly initiated and hidden actions can alter the probabilities of future public signals.
+
+\begin{example}[Two-period penalty]
+For the previous payoffs and $\delta=0.7$, one period of punishment provides deterrence $2(0.7)=1.4<2$. Two periods provide $2(0.7+0.49)=2.38\geq2$. Two periods suffice; one does not.
+\end{example}
+\section{Feasible and individually rational payoffs}\index{folk theorem}
+A feasible average payoff is in the convex hull of stage payoff vectors. A player can guarantee a security payoff by choosing an appropriate strategy against an adversarial opponent (minmax and maximin distinctions require care for more than two players). Folk theorems show, under specified conditions such as sufficiently patient players, suitable monitoring and dimensionality assumptions, that many feasible individually rational payoffs can be supported by repeated-game equilibria. The exact statement varies with the class of games, equilibrium concept and monitoring; it does not imply every feasible payoff is an equilibrium at any discount factor.
+
+Reputation can also arise when an opponent is uncertain about a player's type, for example whether it is committed to cooperating. Such models require Bayesian updating as well as repeated-game incentives.
+\lab{Use the tournament simulator and threshold function in \texttt{code/dynamic.py}. Compare always cooperate, always defect and grim trigger on fixed opponent histories. Distinguish finite realized scores from infinite-horizon normalized values.}
+\section{Exercises}
+\begin{exercise}Derive the finite-horizon argument for a two-period prisoner's dilemma.\end{exercise}
+\begin{exercise}For $T=8,R=5,P=2,S=0$, find the grim-trigger threshold.\end{exercise}
+\begin{exercise}At $\delta=3/4$, determine the minimum finite punishment length for $T=5,R=3,P=1$.\end{exercise}
+\begin{exercise}Show that the trigger threshold equals a ratio of a one-time gain to a gain plus a future-loss gap.\end{exercise}
+\begin{exercise}Explain why imperfect monitoring can make grim trigger especially costly.\end{exercise}
+\begin{exercise}Propose a stage coordination game with two Nash equilibria and explain how different continuation equilibria can reward an early action.\end{exercise}

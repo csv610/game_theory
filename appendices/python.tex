@@ -1,0 +1,36 @@
+\chapter{Python Laboratory Guide}
+\section{Environment}
+The companion programs require Python 3.10 or later, with no third-party packages. From the repository root, run
+\begin{lstlisting}
+python3 -m unittest discover -s code -v
+python3 code/demo.py
+\end{lstlisting}
+The first command checks hand-derived benchmarks and invariants of the implementations. The second prints example calculations. The functions are deliberately small and transparent; they are not production auction platforms, general equilibrium solvers, or substitutes for a mathematically specified model.
+
+\section{Progressive laboratory sequence}
+\begin{enumerate}[label=\arabic*.]
+\item Normal form: enter two matrices; enumerate best responses, pure equilibria and pure-strategy dominance.
+\item Mixed equilibrium: solve nondegenerate fully mixed $2\times2$ games with fractions; calculate independent regret and correlated obedience violations.
+\item Minimax: use the intersection of payoff lines for two-row zero-sum games; verify lower and upper bounds.
+\item Dynamic games: specify a finite perfect-information tree, including chance branches, and solve by backward induction. Verify off-path actions.
+\item Markets: reproduce Cournot formulas and simulate uniform private-value auction revenue. Enumerate Bayesian contribution plans.
+\item Coalition games: compute exact Shapley values and identify blocking coalitions.
+\item Matching and voting: compare stable matches and inspect pairwise-majority cycles.
+\item Learning: simulate two-type replicator dynamics and zero-sum fictitious play.
+\end{enumerate}
+\section{An example session}
+\begin{lstlisting}[language=Python]
+# Run from the repository root with PYTHONPATH=code
+from fractions import Fraction as F
+from normal import pure_nash, mixed2x2, mixed_regret
+A = [[4, 0], [0, 2]]
+B = [[2, 0], [0, 4]]
+print(pure_nash(A, B))    # [(0, 0), (1, 1)]
+p, q = mixed2x2(A, B)
+print(p, q)              # 2/3, 1/3
+print(mixed_regret(A, B, [p,1-p], [q,1-q]))
+# (Fraction(0, 1), Fraction(0, 1))
+\end{lstlisting}
+Python indices start at zero. Inputs are row-major lists, so B[i][j] is the column player's payoff in cell i,j (not a transpose). Exact functions use rational arithmetic for rational inputs; stochastic simulations and dynamical integration use floats. Always record the seed, steps, and solver limits.
+\section{Independent checks}
+Change the signs of a zero-sum game and exchange the maximizer and minimizer; the value should change sign. In a cooperative game, Shapley values must sum to the grand coalition value. A deferred-acceptance output must be a bijection with no blocking pairs. In a mixed game, equilibrium regret must vanish exactly for the rational benchmark. In numerical dynamics, halve the step size and compare results. A passed unit test demonstrates consistency with a specific test, not universal correctness.

@@ -1,0 +1,61 @@
+\chapter{Dominance and Rationalizability}\label{ch:dominance}
+\section{A robust reason to choose}
+A strategy may be inferior before we know what the other players will do. If its payoff is strictly lower under every possible opponent profile, then it cannot maximize expected utility under any belief about those opponents.
+\begin{definition}\index{dominance}
+Strategy $a_i$ strictly dominates $b_i$ if $u_i(a_i,s_{-i})>u_i(b_i,s_{-i})$ for all $s_{-i}$. Weak dominance replaces $>$ by $\geq$, with strict inequality for at least one profile. A dominant strategy dominates every other strategy in the corresponding sense.
+\end{definition}
+A strictly dominated strategy cannot be rational against any belief. To see this, multiply every strict inequality by the probability of that profile, sum, and use the fact that the nonnegative probabilities sum to 1. For weak dominance the expected inequalities may tie, if the strict case has zero probability.
+\begin{example}[Choosing a service plan]
+Two vendors choose premium P, basic B or free F. The following payoff numbers reflect service revenue net of cost:
+\[
+\begin{array}{c|ccc}
+ &P&B&F\\\hline
+ P&(4,4)&(3,5)&(1,0)\\
+ B&(5,3)&(4,4)&(2,1)\\
+ F&(0,1)&(1,2)&(0,0)
+\end{array}
+\]
+For the row vendor B yields $5,4,2$, exceeding P's $4,3,1$ and F's $0,1,0$. Symmetry gives the column conclusion. The unique strictly dominant-strategy profile is $(B,B)$. No forecasts or iteration are needed.
+\end{example}
+\section{Iterative deletion}\index{iterated elimination}
+We can remove a strictly dominated strategy, reduce the game, and look again. This relies on the idea that players anticipate other rational decisions. Iterated deletion of strategies strictly dominated by pure or mixed strategies is a standard route toward rationalizability; a pure-only algorithm is weaker than one allowing mixtures.
+\begin{example}[A chain of inference]
+\[
+\begin{array}{c|cc}
+ &L&R\\\hline
+ U&(4,3)&(0,1)\\
+ M&(2,2)&(3,3)\\
+ D&(1,1)&(1,0)
+\end{array}
+\]
+M strictly dominates D. After deleting D, however, neither L nor R strictly dominates the other: against U, L is better, against M, R is better. The procedure stops with two rows and two columns. Failure to reduce further is not a failure of the method; further equilibrium analysis is needed.
+
+Now change the column payoff of $(M,L)$ from 2 to 4. L becomes strictly better than R against U and M (and indeed D). Delete R; against L, U strictly dominates M and D. The surviving profile is $(U,L)$.
+\end{example}
+\begin{example}[Dominance by a mixed strategy]
+Row payoffs against L and R are $A=(4,0)$, $B=(0,4)$ and $C=(1,1)$. No pure strategy strictly dominates C, but assigning probability $1/2$ to A and $1/2$ to B gives $(2,2)$, strictly better against both columns. Consequently C is never optimal against any belief. Finding such mixtures can be formulated as a linear feasibility problem with a positive payoff margin.
+\end{example}
+\section{Why weak dominance is more delicate}\index{weak dominance}
+Consider
+\[
+\begin{array}{c|cc}
+ &L&R\\\hline
+ U&(1,1)&(1,0)\\
+ D&(1,1)&(0,1)
+\end{array}.
+\]
+U weakly dominates D; L weakly dominates R. Deleting D eliminates a Nash equilibrium $(D,L)$, because both players tie with their alternatives there. If instead we first delete R, U and D yield identical payoffs and both survive under the definition requiring a strict case. Thus weak deletion can depend on order and erase equilibria. Always state the dominance convention used.
+\section{Beliefs and rationalizability}\index{rationalizability}
+A best response is an action that maximizes expected payoff given some distribution over opponents' choices. For finite two-player games, rationalizable pure strategies are those that survive iterated removal of strategies never best responses to beliefs over remaining opponent strategies. Equivalently, one may iteratively delete strategies strictly dominated by mixtures. For more than two players the standard characterization allows beliefs over opponents' joint actions, not necessarily independent beliefs. This is a consistency requirement on possible reasoning, weaker than the mutual correctness of equilibrium.
+
+\begin{example}[Guessing a fraction of the average]
+Players choose numbers from $[0,100]$; the winner is closest to two-thirds of the average (ties share the prize). The target never exceeds $200/3$, so choosing an excessively large number cannot be strictly closer than choosing the upper bound of possible targets. Exact dominance details depend on discrete versus continuous actions, ties and whether a player's own choice affects the target. In a classroom, iterate bounds under the simplifying assumption that the target is external to each individual; the predicted range shrinks geometrically. Treat this as a reasoning exercise, rather than a proof of strict elimination for every version of the contest.
+\end{example}
+\lab{Use the pure-dominance routine in \texttt{code/normal.py}. Compare it against hand elimination for a $3\times3$ game. Modify one payoff by one unit and inspect whether the deletion order or surviving set changes.}
+\section{Exercises}
+\begin{exercise}Verify all comparisons in the vendor example.\end{exercise}
+\begin{exercise}Construct a two-player game in which neither player has a strictly dominant strategy.\end{exercise}
+\begin{exercise}For row payoffs $A=(5,0),B=(0,5),C=(2,2)$, find every mixture of A and B strictly dominating C.\end{exercise}
+\begin{exercise}Explain why deletion of a strictly dominated strategy can never remove a Nash equilibrium strategy used with positive probability.\end{exercise}
+\begin{exercise}Find the strictly dominated strategies in $\pay{(2,1)}{(3,2)}{(1,0)}{(0,3)}$.\end{exercise}
+\begin{exercise}Reproduce the weak deletion example. Which Nash equilibria survive each order?\end{exercise}

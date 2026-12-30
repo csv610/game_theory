@@ -1,0 +1,51 @@
+\chapter{Bargaining and Negotiation}\label{ch:bargaining}
+\section{A feasible utility set}\index{Nash bargaining solution}
+Two people negotiate a split of a surplus. Bargaining differs from choosing an equilibrium in a given matrix because the agreement set itself may be continuous. A cooperative bargaining problem consists of a feasible set F and a disagreement utility vector $d=(d_1,d_2)$ received if agreement fails. Assume F is compact and convex with a strictly individually rational feasible point. The Nash bargaining solution maximizes
+\[
+(u_1-d_1)(u_2-d_2)\quad\text{over }u\in F,\ u\geq d.
+\]
+Under standard axioms (Pareto efficiency, symmetry, positive affine invariance and independence of irrelevant alternatives), Nash derived this solution \cite{nashbargaining}. On the region of strictly positive gains, taking logs gives a strictly concave objective in utilities, hence uniqueness over a convex feasible set.
+\begin{example}[Dividing a transferable surplus]
+Available utility satisfies $u_1+u_2\leq100$ with $d=(20,10)$. Individual rationality requires both gains nonnegative. Pareto efficiency places the solution on the frontier. Write $z=u_1-20$; then $u_2-10=70-z$. The product $z(70-z)$ is maximized at $z=35$, so $u=(55,45)$. Equal gains do not generally mean equal final payoffs. Changing the outside option changes the split.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[x=0.048cm,y=0.048cm]
+\draw[->] (0,0)--(110,0) node[right]{$u_1$};
+\draw[->] (0,0)--(0,110) node[above]{$u_2$};
+\fill[teal!15] (20,10)--(90,10)--(20,80)--cycle;
+\draw[navy,very thick] (0,100)--(100,0);
+\fill (20,10) circle(2pt) node[below right] {$d$};
+\fill[teal] (55,45) circle(3pt) node[above right] {$(55,45)$};
+\draw[dotted] (55,0)--(55,45)--(0,45);
+\node[below] at (55,0){55};
+\node[left] at (0,45){45};
+\end{tikzpicture}
+
+\small Individually rational feasible region and bargaining solution.
+\end{center}
+For a weighted Nash objective $(u_1-d_1)^\alpha(u_2-d_2)^{1-\alpha}$ with $0<\alpha<1$, log differentiation gives gains $\alpha S$ and $(1-\alpha)S$ when remaining surplus is S. Choosing weights expresses bargaining power assumptions.
+\section{Ultimatum game}\index{ultimatum game}
+A proposer offers amount x to the responder from a pie of size 1. The responder accepts (payoffs $1-x,x$) or rejects (both zero). With self-interested monetary utilities and discrete increments of $\epsilon$, accepting any positive offer is strictly optimal; at a zero offer the responder is indifferent. If the responder accepts zero, the proposer offers zero. If zero is rejected, the proposer offers the smallest positive increment (provided it is less than 1; ties otherwise may occur). These are different SPE outcomes supported by distinct tie behavior. Fairness preferences and experimental deviations can make a model with money-only utility a poor behavioral explanation.
+\section{Alternating offers}\index{Rubinstein bargaining}
+Rubinstein's \cite{rubinstein} infinite alternating-offer model has a pie of size 1, discount factors $0<\delta_1,\delta_2<1$, perfect information, and offers in alternating periods; rejection passes bargaining to the other proposer next period. Focus on stationary SPE with immediate acceptance at indifference. Let x be player 1's share when proposing and y be player 2's share when proposing. Each responder must receive its discounted next-period proposer share:
+\[
+1-x=\delta_2 y,\qquad 1-y=\delta_1x.
+\]
+Thus
+\[
+x=\frac{1-\delta_2}{1-\delta_1\delta_2},
+\quad
+1-x=\frac{\delta_2(1-\delta_1)}{1-\delta_1\delta_2}.
+\]
+The strategies offer the corresponding stationary splits, accepting offers no smaller than the continuation value. With these thresholds, no proposer gains by offering more or inducing rejection: waiting one period for the responder's portion is no better than agreeing now (substitute the equations). The standard Rubinstein uniqueness theorem gives the same equilibrium payoffs under the model assumptions; this derivation verifies the stationary solution rather than proving full uniqueness.
+\begin{example}
+If $\delta_1=0.9$ and $\delta_2=0.8$, x is $0.2/(1-0.72)=5/7$. Player 1's first offer gives player 2 $2/7$. If both discount factors equal $\delta$, first-mover share is $1/(1+\delta)$, approaching $1/2$ as patience approaches one. Different bargaining protocols or uncertain deadlines can alter the result.
+\end{example}
+\lab{Use the exact split calculator in \texttt{code/dynamic.py}. Vary each discount factor separately and interpret changes relative to the other player's patience. Compare a finite deadline by iterating responder values backward.}
+\section{Exercises}
+\begin{exercise}Divide a utility surplus of 90 with disagreement utilities $(10,20)$.\end{exercise}
+\begin{exercise}Derive the weighted bargaining solution for $\alpha=3/4$ and S=80.\end{exercise}
+\begin{exercise}Solve the ultimatum game with a ten-dollar pie and integer offers, specifying ties.\end{exercise}
+\begin{exercise}Compute Rubinstein shares for $\delta_1=4/5,\delta_2=3/5$.\end{exercise}
+\begin{exercise}Explain why patience affects the bargaining outcome without changing the pie size.\end{exercise}
+\begin{exercise}Propose a way to model a responder who experiences disutility from unfair offers.\end{exercise}

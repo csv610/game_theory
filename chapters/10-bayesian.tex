@@ -1,0 +1,54 @@
+\chapter{Bayesian Games and Private Information}\label{ch:bayesian}
+\section{Types and the common prior}\index{common prior}
+A firm's costs may be privately known. A bidder knows a valuation that competitors cannot observe. Following Harsanyi \cite{harsanyi}, a Bayesian game augments the strategic model by types $t_i\in T_i$, a joint prior $\pi(t_1,\ldots,t_n)$, feasible actions and payoffs $u_i(a,t)$. Each player observes its own type and chooses a strategy mapping type to action or a distribution over actions. For any type with positive prior probability, beliefs about opponents are the conditional distribution $\pi(t_{-i}|t_i)$.
+
+The common-prior assumption says that types and beliefs arise from the same probabilistic model; it is a useful benchmark, not a universal fact. Private types can be correlated, in which case learning one's type conveys information about others.
+\begin{definition}\index{Bayesian Nash equilibrium}
+A Bayesian Nash equilibrium (BNE) is a profile of type-contingent strategies such that each positive-probability type of each player maximizes conditional expected payoff against others' type-contingent strategies.
+\[
+s_i(t_i)\in\argmax_{a_i}
+\sum_{t_{-i}}\pi(t_{-i}|t_i)\,
+\E[u_i(a_i,s_{-i}(t_{-i}),t)|t].
+\]
+\end{definition}
+The expectation in the last expression is over any strategic randomization; pure-strategy payoffs require no inner randomization.
+\section{A private-cost production decision}\index{private information}
+\begin{example}
+Two teams decide whether to contribute to a joint prototype. Both receive benefit 6 if at least one contributes. Each pays its own privately known contribution cost, either 2 (low) or 5 (high); each type occurs independently with probability $1/2$. Let r be the probability the other contributes. Contributing gives $6-c$, not contributing gives $6r$. A type contributes iff
+\[
+c\leq6(1-r).
+\]
+If both low types contribute and both high types abstain, $r=1/2$; contributing is optimal for low cost $2\le3$ and not for high cost $5>3$. This is a symmetric pure BNE. The probability the prototype is made is $1-(1/2)^2=3/4$. Expected cost per player is $1/2\cdot2=1$, so ex ante payoff is $6\cdot3/4-1=3.5$.
+\end{example}
+If instead high cost were 2.5, the proposed threshold behavior would fail for a high type, which would want to contribute. A symmetric equilibrium could then require mixing. Finite BNE existence follows by constructing a finite strategic-form game with complete type-contingent plans as strategies and prior-weighted ex ante payoff; a profitable deviation at a positive-probability type is equivalent to a profitable deviation in that plan game.
+\section{Bayesian Cournot}\index{Bayesian Cournot}
+Assume each firm's cost is independently $c_L$ or $c_H$ with equal probabilities. Linear inverse demand is $P=a-b(q_1+q_2)$. If the rival's expected output is $\bar q$, type c chooses
+\[
+q(c)=\max\left\{0,\frac{a-c-b\bar q}{2b}\right\}.
+\]
+In a symmetric interior equilibrium,
+\[
+\bar q=\frac{a-\E[c]-b\bar q}{2b}
+\quad\Rightarrow\quad
+\bar q=\frac{a-\E[c]}{3b}.
+\]
+For $a=100,b=1,c_L=10,c_H=40$, expected cost is 25 and expected output 25. Outputs are $q(10)=32.5$ and $q(40)=17.5$. Both satisfy interior conditions and average to 25. Notice that simply substituting expected cost for each realized cost loses the type-specific choices.
+\section{A posterior with correlated types}\index{posterior}
+\begin{example}
+Suppose joint probabilities of two types are
+\[
+\pi(L,L)=0.4,\quad\pi(L,H)=0.1,\quad
+\pi(H,L)=0.1,\quad\pi(H,H)=0.4.
+\]
+Conditional on your type L, the other's chance of L is $0.4/0.5=0.8$, not the unconditional 0.5. If other low types contribute and highs do not, expected contribution is 0.8 for a low type and 0.2 for a high type. In the prototype example, a low type would now abstain (gain from contributing only $6(0.2)=1.2<2$). The earlier equilibrium fails. Correlation changes incentives without changing the marginal type distribution.
+\end{example}
+\section{Information and welfare}\index{interim utility}
+Ex ante means before learning one's type, interim means after learning one's own type but not all others, and ex post means after all types are known. Interim incentive conditions are usually the right ones for BNE; ex ante optimality alone can conceal profitable conditional deviations. A mechanism may target ex ante welfare but require interim incentive compatibility.
+\lab{Use \texttt{bayesian\_contribution} in \texttt{code/markets.py} to enumerate type-contingent pure equilibria for the prototype example. Repeat for the correlated prior. Check every type's deviation separately.}
+\section{Exercises}
+\begin{exercise}Find the number of deterministic type-contingent strategies for a player with three binary-decision types.\end{exercise}
+\begin{exercise}Verify both interim best responses and the expected payoff in the prototype example.\end{exercise}
+\begin{exercise}For the correlated prior, compute $\Pp(t_2=H|t_1=H)$. Does a high type want to contribute if only low types do?\end{exercise}
+\begin{exercise}Derive the Bayesian Cournot expressions and identify when truncation is required.\end{exercise}
+\begin{exercise}Explain the distinction between ex ante and interim incentive constraints.\end{exercise}
+\begin{exercise}Modify the prototype costs so always contributing is a pure BNE. Can both strictly positive costs suffice?\end{exercise}

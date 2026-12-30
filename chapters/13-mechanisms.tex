@@ -1,0 +1,47 @@
+\chapter{Mechanism Design and Incentive Compatibility}\label{ch:mechanisms}
+\section{Reverse engineering a game}\index{mechanism design}
+Game theory takes the rules as given and predicts behavior; mechanism design asks which rules implement a desired goal despite private information. A mechanism specifies message spaces, an allocation rule $x(m)$ and transfers $p_i(m)$, with positive $p_i$ denoting payment by player i. Under quasilinear utilities, player i with true valuation function $v_i$ receives $u_i=v_i(x(m))-p_i(m)$.
+A direct mechanism asks for types themselves. Dominant-strategy incentive compatibility (DSIC) requires truthful reporting to be optimal regardless of others' reports:
+\[
+v_i(x(v_i,m_{-i}))-p_i(v_i,m_{-i})
+\geq v_i(x(\hat v_i,m_{-i}))-p_i(\hat v_i,m_{-i}).
+\]
+Bayesian incentive compatibility requires this inequality in interim expectation under the common prior when others report truthfully. Individual rationality requires participation to be no worse than the outside option at the relevant information stage. Budget balance is a separate objective: total transfers should cover specified costs, or sum to zero when there is no outside revenue need.
+\section{The revelation principle}\index{revelation principle}
+\begin{proposition}[Informal direct-revelation argument]
+If a social choice rule is implemented in equilibrium by a mechanism under specified information and incentive assumptions, a direct mechanism can implement the same rule by asking each agent to report a type and simulating that type's equilibrium strategy in the original mechanism.
+\end{proposition}
+\begin{proof}
+Suppose the original Bayesian equilibrium strategies are $s_i(t_i)$. Define the direct outcome for reports $r$ as the original mechanism's outcome from messages $s_i(r_i)$. Any misreport is equivalent to using the original strategy of a different type, which cannot increase interim expected utility against the equilibrium strategies of others. Therefore truth telling is a BNE. A dominant-strategy analogue uses dominance rather than interim optimality. Existence of an equivalent direct mechanism does not imply simple computation, good behavior outside equilibrium or budget balance.
+\end{proof}
+\section{The Vickrey--Clarke--Groves mechanism}\index{VCG}
+Following \cite{vickrey,clarke,groves}, consider feasible outcomes $X$, quasilinear utilities and reported valuations $\hat v_i(x)$. Choose
+\[
+x^*(\hat v)\in\argmax_{x\in X}\sum_i\hat v_i(x),
+\qquad
+p_i(\hat v)=h_i(\hat v_{-i})-\sum_{j\ne i}\hat v_j(x^*),
+\]
+where $h_i$ is independent of i's report. With Clarke pivot payments,
+\[
+h_i(\hat v_{-i})=\max_{x\in X}\sum_{j\ne i}\hat v_j(x)
+\]
+in a model where removing i leaves the same outcome set for others (or the maximum is over the appropriate no-i feasible outcomes). Fixed outcome-dependent costs may be incorporated into welfare and payment definitions. Truthful utility equals true own value plus others' reported welfare minus $h_i$, so reporting truthfully causes the outcome rule to maximize the quantity i actually wishes to maximize. Any alternative report can only choose another feasible outcome with no higher value. Thus DSIC follows. Efficient selection and correct optimization matter; approximate optimization does not automatically preserve truthfulness.
+\begin{example}[A public project]
+A project costs 10 and has reported values 9, 6, 1. Public options are build or not build. Net total welfare of build is $9+6+1-10=6$; choose build. Treat the cost as a fixed valuation of an accounting entity. Others' net welfare without player 1 is $6+1-10=-3$ if built, 0 otherwise; player 1 pays $0-(-3)=3$. Without player 2, others' net welfare is 0 if built, 0 otherwise, so payment is 0. Without player 3, others' net welfare is 5 if built, 0 otherwise, so payment 0. The project creates positive net surplus, but payments total only 3, below cost 10. VCG need not balance a public-project budget.
+\end{example}
+\section{Single-parameter allocation}\index{incentive compatibility}
+A single-parameter agent has value $v x$ for scalar allocation $x$, typically $x\in[0,1]$. If truthful reporting is incentive compatible, combining inequalities for types a and b gives
+\[
+(b-a)[x(b)-x(a)]\geq0.
+\]
+So allocation is monotone in type, holding others fixed. For a deterministic binary allocation, with a threshold $\tau$ and zero payment when losing, the truthful winning payment is $\tau$ (subject to boundary and tie conventions). Under truthful participation, an agent below threshold would gain from reporting above it if the price were too low, and an agent above threshold could prefer losing if price were too high. This connects second-price auctions to the general monotonicity principle.
+\section{Tradeoffs and practical implementation}\index{bilateral trade}
+Truthfulness is not collusion-proofness. Efficiency does not guarantee fairness or revenue. In bilateral trade with independent private values under overlapping supports, the Myerson--Satterthwaite theorem identifies an impossibility of simultaneously obtaining Bayesian incentive compatibility, interim individual rationality, budget balance and full ex post efficiency under its standard assumptions \cite{myersonsatterthwaite}. Mechanism design is often the art of selecting explicit compromises.
+\lab{Use \texttt{vcg} in \texttt{code/markets.py} with outcomes and value vectors. Enumerate alternative reports from a small grid and verify the truthful utility inequality for one player with others fixed. Include both allocated and unallocated candidates.}
+\section{Exercises}
+\begin{exercise}Distinguish DSIC, Bayesian IC and individual rationality.\end{exercise}
+\begin{exercise}Show that the VCG mechanism for one indivisible good gives second-price payments.\end{exercise}
+\begin{exercise}For a project cost 10 and values $(6,5)$, compute welfare and pivot payments. Does it balance the budget?\end{exercise}
+\begin{exercise}Prove the single-parameter monotonicity condition.\end{exercise}
+\begin{exercise}Explain why arbitrary tie breaking among welfare maximizers does not defeat weak truthfulness of exact VCG.\end{exercise}
+\begin{exercise}Design a numerical example where utility-maximizing truthful allocation differs from maximizing the seller's revenue.\end{exercise}

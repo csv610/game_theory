@@ -1,0 +1,32 @@
+\chapter{Mathematical Toolkit}
+\section{Probability and expectation}
+For a finite sample space, $\Pp(A|B)=\Pp(A\cap B)/\Pp(B)$ for $\Pp(B)>0$. Bayes' rule is
+\[
+\Pp(A|B)=\frac{\Pp(B|A)\Pp(A)}{\sum_k\Pp(B|A_k)\Pp(A_k)},
+\]
+where the $A_k$ partition the sample space. Independence means $\Pp(A\cap B)=\Pp(A)\Pp(B)$. For a finite variable X, $\E[X]=\sum_x x\Pp(X=x)$; linearity holds even without independence. Variance is $\E[X^2]-\E[X]^2$. For n independent observations of equal distribution and finite variance, the sample mean has variance $\sigma^2/n$; sample standard deviation divided by $\sqrt n$ estimates its standard error.
+
+\section{Linear algebra and optimization}
+A probability vector belongs to the simplex $\Delta_m=\{p\in\R^m:p_i\geq0,\sum_i p_i=1\}$. For payoff matrix A, the expected payoff of independent mixtures is the bilinear form $p^TAq$. Linear programs optimize a linear objective over linear equality and inequality constraints. The feasible region is convex. Weak duality bounds any primal objective by the corresponding dual feasible objective; strong duality asserts equality at finite attained optima under the standard LP assumptions. These facts are used in minimax and correlated equilibrium. Brouwer's theorem asserts that a continuous self-map of a nonempty compact convex subset of finite-dimensional Euclidean space has a fixed point.
+
+For scalar differentiable concave f, $f(y)\le f(x)+f'(x)(y-x)$ at an interior point (and using appropriate one-sided derivatives on boundaries). Strict concavity makes a maximum unique when it exists. A continuous function on a nonempty compact set attains its maximum. These facts justify many best-response expressions.
+
+\section{Counting and discounting}
+There are $2^n$ subsets and $n!$ permutations of an n-element set. There are $\binom nk$ subsets of size k. In a random permutation the probability exactly set S precedes player i is $|S|!(n-|S|-1)!/n!$. For $|\delta|<1$, the geometric series is $\sum_{t=0}^{\infty}\delta^t=1/(1-\delta)$. Finite partial sum from t=1 to k equals $\delta(1-\delta^k)/(1-\delta)$ when $\delta\ne1$. These identities underlie coalition shares and repeated-game payoffs.
+
+\section{Notation quick reference}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning\\\midrule
+$N,S_i,s_{-i}$ & Players, strategies of i, opponents' profile\\
+$u_i,U_i$ & Pure payoff, expected payoff\\
+$\Delta(S_i),\sigma_i$ & Probability simplex, mixed strategy\\
+$\BR_i$ & Best-response correspondence\\
+$A,B$ & Row and column payoff matrices\\
+$\varepsilon$ & Unilateral deviation tolerance\\
+$\delta$ & Discount factor\\
+$t_i,\pi,\mu$ & Private type, joint prior, belief/distribution\\
+$v(S),\phi_i$ & Coalition worth, Shapley value\\
+$d$ & Disagreement vector\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,43 @@
+\chapter{Auctions and Strategic Bidding}\label{ch:auctions}
+\section{Rules and valuations}\index{private values}
+An auction specifies who may bid, how the good is allocated, how payments are calculated and how ties are resolved. In the independent private-values model, bidder i knows its own valuation $v_i$ and regards others' values as independent draws. Utilities are quasilinear: winning at price p yields $v_i-p$; losing yields zero. Risk neutrality means bidders maximize expected monetary utility. Common-value auctions differ: bidders may share an uncertain underlying value while observing different signals.
+\section{Second-price sealed-bid auction}\index{second-price auction}
+In the Vickrey auction \cite{vickrey}, the highest bid wins and pays the second-highest bid (possibly subject to a reserve rule specified separately).
+\begin{theorem}
+In the standard single-item second-price auction with private values and no reserve, bidding one's value is weakly dominant.
+\end{theorem}
+\begin{proof}
+Fix the highest competing bid m. If $v_i>m$, winning at price m gives positive utility and bidding $v_i$ wins. If $v_i<m$, losing gives 0 and truthful bidding loses; winning would yield negative utility. If $v_i=m$, winning or losing yields 0. Truthful bidding is therefore never worse than any alternative, including at ties.
+\end{proof}
+\begin{example}
+Values are $(12,9,5)$. Truthful bidding allocates to the bidder with value 12, at price 9; utility is 3. If that bidder were to shade to 8, it would lose despite positive surplus. Overbidding cannot improve the price when winning and can cause a loss if an opponent bids above its true value.
+\end{example}
+\section{First-price sealed-bid auction}\index{first-price auction}
+The highest bidder wins and pays its own bid. Under $n\ge2$ independent identical values uniform on $[0,1]$, risk neutrality, and no reserve, search for a strictly increasing symmetric strategy $b(v)=kv$. A bidder with value v who submits $b(x)$ wins iff every other value is below x, with probability $x^{n-1}$. Expected utility is
+\[
+(v-kx)x^{n-1},\quad
+\frac{d}{dx}=(n-1)vx^{n-2}-nkx^{n-1}.
+\]
+To make $x=v$ optimal set $k=(n-1)/n$. For $x>0$ the sign of the derivative is then the sign of $v-x$. The endpoints are also optimal for types 0 and 1 respectively. Bids above $k$ cannot improve on bidding $k$, since both win almost surely but the higher bid costs more, and negative bids are infeasible. Hence
+\[
+b(v)=\frac{n-1}{n}v
+\]
+is a symmetric BNE. For three bidders and $v=0.9$, the bid is 0.6; probability of winning is $0.9^2=0.81$, expected utility $0.243$.
+\section{Revenue equivalence in this benchmark}\index{revenue equivalence}
+The maximum of n uniform draws has distribution $F_{(n)}(x)=x^n$, hence expectation $n/(n+1)$. The second-highest has density $n(n-1)x^{n-2}(1-x)$ and expectation $(n-1)/(n+1)$. Expected first-price revenue is
+\[
+\frac{n-1}{n}\frac n{n+1}=\frac{n-1}{n+1},
+\]
+the same as the second-price revenue. This equality does not mean the payments are the same in each realized auction. It is a special case of revenue equivalence under conditions including risk neutrality, independent symmetric private values, identical allocation rules, and identical expected utility for the lowest type. Risk aversion, asymmetry and affiliation may change rankings.
+\section{Open auctions and common values}\index{winner's curse}
+An English ascending auction with independent private values, no re-entry complications and ordinary price increments motivates remaining active up to one's value. A Dutch descending auction resembles a first-price sealed-bid auction when no strategic information is revealed before acceptance. In common-value settings, winning may itself convey bad news about the underlying value: other bidders likely had lower signals. The winner's curse describes a tendency to overpay if that selection effect is ignored. Rational bidders condition on the implications of winning; the exact response depends on the information structure.
+\section{Design and limitations}\index{reserve price}
+A reserve price may increase expected revenue but create inefficient nonallocation. For one bidder uniform on $[0,1]$, posting price r gives revenue $r(1-r)$, maximal at $r=1/2$. With several bidders a reserve interacts with competition. Real auctions may have budgets, collusion risks, complements among goods, entry costs and seller objectives beyond revenue.
+\lab{Run \texttt{auction\_experiment} in \texttt{code/markets.py} with n=2,3,5 and at least 10,000 independent simulations. Compare simulated revenues with $(n-1)/(n+1)$; report the random seed and approximate standard errors.}
+\section{Exercises}
+\begin{exercise}In a second-price auction with values $(20,16,9)$, compute allocation, payment and surplus.\end{exercise}
+\begin{exercise}Derive the first-price bid function for four uniform bidders.\end{exercise}
+\begin{exercise}Calculate each expected revenue for n=4 and explain why realized payments may differ.\end{exercise}
+\begin{exercise}Prove that a bid above the equilibrium maximum cannot strictly improve expected first-price utility in the stated uniform model.\end{exercise}
+\begin{exercise}Explain the selection effect in common-value auctions using two bidders estimating an unknown quality.\end{exercise}
+\begin{exercise}For a single uniform bidder, compare revenue at reserves $1/4,1/2,3/4$.\end{exercise}

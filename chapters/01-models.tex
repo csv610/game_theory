@@ -1,0 +1,51 @@
+\chapter{What Is a Game?}\label{ch:models}
+\section{Strategic interaction}\index{strategic interaction}
+When choosing a route, your travel time depends on other drivers' routes. When setting a price, a shop cares about competitors' prices. These are different from optimizing a function with fixed inputs: the inputs are themselves choices made by other decision makers. Game theory models that interdependence. A game can describe cooperation as well as conflict.
+
+Before introducing notation, ask four questions: Who decides? What can each decision maker do? What does each know when choosing? How does each evaluate the possible outcomes? Changing one answer may change the solution even when the physical situation is identical.
+\begin{definition}[Strategic-form game]\index{strategic form}
+A finite strategic-form game is a tuple\\
+$G=(N,(S_i)_{i\in N},(u_i)_{i\in N})$, where $N=\{1,\ldots,n\}$ is the player set, $S_i$ is a nonempty finite set of pure strategies, and $u_i:\prod_j S_j\to\R$ is player $i$'s payoff function.
+\end{definition}
+Write $s=(s_i,s_{-i})$ for a strategy profile and $s_{-i}$ for the choices of everyone except $i$. A pure strategy specifies a deterministic plan. In a one-move game it is an action; in a sequential game it must specify behavior at all relevant decision points, a distinction we revisit in Chapter~\ref{ch:extensive}.
+
+Payoffs need not be money. They may encode enjoyment, risk preferences, time savings or penalties. Larger numbers are preferred. Ordinal rankings suffice for deterministic comparisons, but cardinal expected utility is essential for lotteries. A positive affine transformation $u_i'=a_i u_i+b_i$, with $a_i>0$, preserves expected-utility comparisons; squaring payoffs generally does not.
+\section{Reading a payoff matrix}\index{payoff matrix}
+\begin{example}[Two study partners]
+Two students independently decide whether to prepare notes (P) or skip (S). Each likes access to notes, but preparation costs effort. Use the following illustrative rewards; the first number belongs to the row player.
+\[
+\begin{array}{c|cc}
+ &P&S\\\hline
+ P&(3,3)&(0,4)\\
+ S&(4,0)&(1,1)
+\end{array}
+\]
+If the other prepares, skipping earns 4 rather than 3. If the other skips, skipping earns 1 rather than 0. Both have a private reason to skip, although joint preparation gives both 3. This is the structure of a prisoner's dilemma, not a claim that real students always behave this way.
+\end{example}
+\section{Three ways to compare outcomes}\index{Pareto efficiency}
+A profile is Pareto efficient if no feasible profile gives every player at least as much and some player strictly more. The social surplus $W(s)=\sum_i u_i(s)$ is another comparison when payoffs are on a meaningful comparable scale. Individual rationality concerns each player's payoff relative to an outside option. These are distinct: a surplus-maximizing outcome may distribute rewards very unequally.
+
+Consider outcomes $(6,0)$, $(4,4)$ and $(3,3)$. The first two are Pareto efficient, the third is dominated in the Pareto sense by $(4,4)$. Maximizing sum picks $(4,4)$, whereas maximizing just player 1's payoff picks $(6,0)$. The choice of evaluation rule expresses an ethical or institutional assumption.
+\begin{example}[Congestion and private cost]
+Two commuters choose bridge B or tunnel T. Travel times are 4 when a player is alone on B, 12 when both use B, and 8 on T regardless of traffic:
+\[
+\begin{array}{c|cc}
+ &B&T\\\hline
+ B&(-12,-12)&(-4,-8)\\
+ T&(-8,-4)&(-8,-8)
+\end{array}
+\]
+The negative time convention turns minimization into maximizing payoff. At $(B,T)$, neither commuter can improve by moving alone. At $(T,T)$, either can improve. The best joint patterns use one bridge user, but there is no unique assignment without a coordination rule.
+\end{example}
+\section{Taxonomy and assumptions}\index{complete information}
+Complete information means the payoff functions and relevant structure are known (often modeled as common knowledge, meaning everyone knows, knows that others know, and so on). Perfect information means each decision maker sees the entire history at a decision node. Simultaneous moves may be described by complete but imperfect information; private costs generate incomplete information. A zero-sum game has $\sum_i u_i(s)=0$ for every profile. General-sum games permit shared gains or losses.
+
+A model is a purposeful simplification. We assume utility maximization conditional on beliefs, not omniscience or selfishness. A student who values a friend's result may encode that preference in utility. Test model sensitivity instead of assuming one arbitrary matrix represents universal behavior.
+\lab{Write down a matrix for two groups deciding whether to contribute to a shared garden. Specify the benefit and cost numerically. Compare predictions as cost changes. Record separately which quantities were stipulated and which could be measured.}
+\section{Exercises}
+\begin{exercise}List the components $(N,S_i,u_i)$ of the study-partner game.\end{exercise}
+\begin{exercise}Which profiles in the congestion game are Pareto efficient?\end{exercise}
+\begin{exercise}Show that $a_i u_i+b_i$ preserves every ranking of expected utility for $a_i>0$. Explain why $a_i<0$ does not.\end{exercise}
+\begin{exercise}A shared project gives both players benefit 5 if at least one contributes. Contributing costs 3 to the contributor. Write its matrix. Identify all efficient profiles.\end{exercise}
+\begin{exercise}Explain why a complete-information simultaneous game is not necessarily a perfect-information game. Give a real-world example.\end{exercise}
+\begin{exercise}Design two numerical payoff matrices with the same ordinal rankings but different expected payoffs under a fair lottery.\end{exercise}

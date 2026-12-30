@@ -1,0 +1,60 @@
+\chapter{Evolutionary Games and Learning}\label{ch:evolution}
+\section{Population interpretation}\index{replicator dynamics}
+In evolutionary game theory, strategies characterize types within a large population. Payoff represents reproductive success or another growth measure; individuals need not reason explicitly. With a symmetric two-player game represented by A, population shares $x$ lie in the simplex and type i has fitness $(Ax)_i$. Average fitness is $\bar f=x^TAx$.
+The replicator equation is
+\[
+\dot x_i=x_i[(Ax)_i-x^TAx].
+\]
+A strategy grows in frequency when its fitness exceeds the current average. The derivatives sum to zero; a missing type has zero derivative, so faces of the simplex are invariant. The continuous equation describes deterministic mean-field dynamics, not finite-population stochastic mutation.
+\section{Evolutionarily stable strategies}\index{evolutionarily stable strategy}
+Following Maynard Smith \cite{maynardsmith}, a strategy x is an ESS if it defeats every sufficiently rare alternative mutant y in the mixed population $(1-\epsilon)x+\epsilon y$. For a symmetric bilinear game this is equivalent to, for every $y\neq x$,
+\[
+x^TAx>y^TAx
+\quad\text{or}\quad
+x^TAx=y^TAx\text{ and } x^TAy>y^TAy.
+\]
+This follows by expanding the resident-minus-mutant fitness difference, whose sign for sufficiently small positive $\epsilon$ is determined by the constant term and then the linear term. The first condition implies an ESS must be a symmetric Nash equilibrium, but symmetric Nash equilibria may fail the second test.
+\begin{example}[Hawk--dove with resources]
+Two behavioral types compete for resource value V>0, with conflict cost C>V:
+\[
+A=\begin{pmatrix}(V-C)/2&V\\0&V/2\end{pmatrix}.
+\]
+If x is the hawk fraction, hawk fitness is $x(V-C)/2+(1-x)V$; dove fitness is $(1-x)V/2$. Difference is $(V-Cx)/2$. The scalar replicator equation becomes
+\[
+\dot x=x(1-x)(V-Cx)/2.
+\]
+For $V=2,C=6$, equilibria are $0,1,1/3$. Interior shares below $1/3$ grow and shares above decline. The interior rest point is asymptotically stable on $(0,1)$; the pure endpoints are unstable to small invasion. At the interior mix, all resident pure strategies tie. To verify ESS, let mutant hawk probability be y. The payoff difference between resident x and mutant y against y is $(x-y)(V-Cy)/2=C(x-y)^2/2>0$ for $y\ne x$.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[x=9cm,y=1cm]
+\draw[->] (0,0)--(1.08,0) node[right]{$x$};
+\fill (0,0) circle(2pt) node[below]{0};
+\fill[teal] (1/3,0) circle(3pt) node[below]{$1/3$};
+\fill (1,0) circle(2pt) node[below]{1};
+\draw[very thick,teal,-{Stealth}] (0.05,0.18)--(0.29,0.18);
+\draw[very thick,teal,-{Stealth}] (0.95,0.18)--(0.38,0.18);
+\end{tikzpicture}
+
+\small Phase line of the hawk--dove replicator model.
+\end{center}
+\section{Rock--paper--scissors and cycles}\index{rock--paper--scissors}
+For the skew-symmetric cyclic matrix
+\[
+A=\begin{pmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{pmatrix},
+\]
+average payoff $x^TAx=0$. The uniform mix is a symmetric equilibrium. For positive shares, $d\log(x_1x_2x_3)/dt=\sum_i(Ax)_i=0$ because columns sum to zero, so the product is conserved. Nonuniform interior initial conditions cannot converge to the uniform point, which has strictly larger product. This is an example where an equilibrium exists but continuous replicator dynamics do not generally converge to it.
+\section{Adaptive learning and regret}\index{fictitious play}
+Fictitious play treats opponents' empirical action frequencies as beliefs and selects a best response at each round. Simultaneous best-response play can cycle even in simple games. Fictitious play converges in certain classes, including finite two-player zero-sum games in the sense of empirical strategy exploitability, but not universally.
+For repeated action profiles $s^t$, player i's external regret is
+\[
+R_i(T)=\max_{a_i}\sum_{t=1}^T[u_i(a_i,s_{-i}^t)-u_i(s^t)].
+\]
+If all players have vanishing (positive part of) average external regret, the empirical distribution approaches the set of coarse correlated equilibria (CCE): unconditional deviations to a fixed action do not improve average payoff. This follows by dividing the regret inequalities by T and interpreting counts as an empirical probability distribution. CCE is weaker than correlated equilibrium, where deviations can depend on recommendations. Internal regret concerns such action-contingent switches.
+\lab{Run \texttt{replicator} in \texttt{code/learning.py} from hawk shares 0.1, 0.5 and 0.9. Compare Euler step sizes and avoid claiming accuracy without a numerical convergence check. Run fictitious play on matching pennies and record exploitability of empirical strategies.}
+\section{Exercises}
+\begin{exercise}Show the replicator derivatives sum to zero.\end{exercise}
+\begin{exercise}For $V=3,C=12$, find the interior equilibrium and determine its local stability.\end{exercise}
+\begin{exercise}Prove the two ESS inequalities from the rare-mutant definition.\end{exercise}
+\begin{exercise}For rock--paper--scissors verify conservation of the share product at interior points.\end{exercise}
+\begin{exercise}Explain the difference between an equilibrium and a convergent adjustment process.\end{exercise}
+\begin{exercise}Show that vanishing external regret yields the CCE unconditional incentive inequalities.\end{exercise}

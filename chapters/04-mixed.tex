@@ -1,0 +1,75 @@
+\chapter{Randomization and Mixed Equilibrium}\label{ch:mixed}
+\section{Expected payoffs}\index{expected utility}
+If a player randomizes, opponents must respond not to a realized action they cannot see, but to its probability distribution.
+\begin{definition}\index{mixed strategy}
+A mixed strategy $\sigma_i\in\Delta(S_i)$ assigns nonnegative probabilities summing to one. Its support is the set with positive probability. Under independent randomization,
+\[
+U_i(\sigma)=\sum_{s\in\prod_j S_j}u_i(s)\prod_j\sigma_j(s_j).
+\]
+\end{definition}
+Nash equilibrium is defined as before using expected payoffs and unilateral mixed deviations. Since $U_i$ is linear in $\sigma_i$, it suffices to check pure deviations.
+\begin{proposition}[Support condition]
+A mixed strategy is a best response exactly when all its support actions maximize expected payoff against the opponents.
+\end{proposition}
+\begin{proof}
+Let $M$ be the largest pure-action expected payoff. A convex combination is at most $M$. If any positive weight falls on a payoff strictly below $M$, the combination is strictly below $M$; otherwise it equals $M$.
+\end{proof}
+\section{Solving a two-by-two game}\index{support indifference}
+Write $p$ for the probability of U and $q$ for L. With general payoff matrix
+\[
+\pay{(a,e)}{(b,f)}{(c,g)}{(d,h)},
+\]
+row indifference requires $qa+(1-q)b=qc+(1-q)d$. Column indifference requires $pe+(1-p)g=pf+(1-p)h$. Thus when denominators are nonzero,
+\[
+q=\frac{d-b}{a-b-c+d},\qquad p=\frac{h-g}{e-f-g+h}.
+\]
+Both must lie strictly between 0 and 1 for a fully mixed solution. A zero denominator gives either no root or a whole interval of indifference; boundary cases require checking best responses directly. Notice that row's payoffs determine column's mixing probability, not row's probability.
+\begin{example}[An asymmetric coordination game]
+\[
+\pay{(4,2)}{(0,0)}{(0,0)}{(2,4)}.
+\]
+There are two pure equilibria and one interior equilibrium. Row is indifferent when $4q=2(1-q)$, giving $q=1/3$. Column is indifferent when $2p=4(1-p)$, giving $p=2/3$. Both expected payoffs at the interior equilibrium are $4/3$, below those at either diagonal coordinated outcome.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[scale=4]
+\draw[->] (0,0)--(1.12,0) node[right]{$p$};
+\draw[->] (0,0)--(0,1.12) node[above]{$q$};
+\draw[gray!45] (0,0) rectangle(1,1);
+\draw[teal,thick] (0,0)--(0,1/3)--(1,1/3)--(1,1);
+\draw[navy,thick,dashed] (0,0)--(2/3,0)--(2/3,1)--(1,1);
+\foreach \x/\y in {0/0,0.666667/0.333333,1/1}{\fill[black] (\x,\y) circle(0.016);}
+\node[below] at (2/3,0){$2/3$};
+\node[left] at (0,1/3){$1/3$};
+\node[below left] at (0,0){0};
+\node[above right] at (1,1){$(1,1)$};
+\end{tikzpicture}
+
+\small Best-response correspondences for the asymmetric coordination game.
+Solid: row's best response $p$ to $q$. Dashed: column's best response $q$ to $p$.
+\end{center}
+\section{Existence in finite games}\index{Nash existence theorem}
+\begin{theorem}[Nash, 1950 \cite{nash}]
+Every finite strategic-form game has at least one mixed-strategy Nash equilibrium.
+\end{theorem}
+\begin{proof}[Proof sketch via Brouwer's fixed-point theorem]
+Let $g_{ia}(\sigma)=\max\{0,U_i(a,\sigma_{-i})-U_i(\sigma)\}$. Define a continuous mapping from the product of simplexes to itself:
+\[
+T_{ia}(\sigma)=\frac{\sigma_i(a)+g_{ia}(\sigma)}{1+\sum_b g_{ib}(\sigma)}.
+\]
+The domain is nonempty, compact and convex in finite-dimensional Euclidean space. Brouwer implies a fixed point. At such a point $g_{ia}=\sigma_i(a)\sum_b g_{ib}$. If the sum were positive, all support actions would have strictly positive gain over their own weighted mean, impossible. Hence all gains equal zero and the profile is equilibrium.
+\end{proof}
+The theorem is existential, not an efficient universal algorithm. Degenerate games may have infinitely many equilibria.
+\section{Correlated recommendations}\index{correlated equilibrium}
+A mediator may draw a joint action from distribution $\mu$ and privately recommend one action to each player. In a correlated equilibrium, obeying is optimal conditional on one's recommendation:
+\[
+\sum_{s_{-i}}\mu(a,s_{-i})[u_i(a,s_{-i})-u_i(b,s_{-i})]\geq0
+\]
+for every player and ordered pair $a,b$. These are linear inequalities. Independent Nash distributions satisfy them, but a correlated distribution need not factor into independent mixtures. In the coordination example a fair lottery between the diagonal equilibria gives expected payoffs $(3,3)$ and satisfies obedience because every recommendation tells a player the other team has the matching recommendation. Unlike a publicly observed lottery over inefficient profiles, this one is both feasible and incentive compatible.
+\lab{Use \texttt{mixed2x2} and \texttt{correlated\_regret} in \texttt{code/normal.py}. Check the coordination probabilities exactly. Test the uniform joint distribution and the diagonal lottery separately.}
+\section{Exercises}
+\begin{exercise}Calculate the equilibrium of matching pennies.\end{exercise}
+\begin{exercise}For $\pay{(3,1)}{(0,0)}{(0,0)}{(1,3)}$, find the two pure and one completely mixed equilibria.\end{exercise}
+\begin{exercise}Explain why support indifference alone is insufficient in a three-action game.\end{exercise}
+\begin{exercise}Give a correlated equilibrium with positive probability on two distinct pure equilibria. Is it an independent distribution?\end{exercise}
+\begin{exercise}Derive the two indifference equations and analyze the zero denominator case.\end{exercise}
+\begin{exercise}For the coordination game above compare the expected social surplus under the completely mixed and diagonal lottery distributions.\end{exercise}

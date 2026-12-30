@@ -1,0 +1,67 @@
+\chapter{Zero-Sum Games and Minimax}\label{ch:zerosum}
+\section{A common scalar payoff}\index{zero-sum game}
+In a two-player zero-sum game the row payoff is $A_{ij}$ and the column payoff is $-A_{ij}$. The row player maximizes and the column player minimizes the same quantity. If $p,q$ are probability vectors, the expected row payoff is $p^TAq$.
+\[
+\underline v=\max_{p\in\Delta_m}\min_{q\in\Delta_n}p^TAq,
+\quad
+\overline v=\min_{q\in\Delta_n}\max_{p\in\Delta_m}p^TAq.
+\]
+We always have $\underline v\leq\overline v$: for any $p,q$, the worst payoff against $p$ cannot exceed the best payoff against $q$. Minimax equality says much more.
+\begin{theorem}[von Neumann's minimax theorem \cite{vnm}]\index{minimax}
+For every finite real matrix A, $\underline v=\overline v=v$, the value of the game. Optimal strategies on both sides form a Nash equilibrium; all equilibria yield row payoff $v$.
+\end{theorem}
+\section{A pure saddle point}\index{saddle point}
+If $A_{ij}$ is a minimum of its row and maximum of its column, it is a pure saddle point. In
+\[
+A=\begin{pmatrix}3&1&2\\5&4&6\\2&0&1\end{pmatrix},
+\]
+row minima are $1,4,0$, so row can guarantee 4 via row 2. Column maxima are $5,4,6$, so column can cap payoff at 4 via column 2. Entry $(2,2)=4$ is the saddle point. If the pure maximin and minimax differ, mixtures may close the gap.
+\begin{example}[Asymmetric inspection]
+Let $A=\begin{pmatrix}4&0\\1&3\end{pmatrix}$. If row uses the first action with probability $p$, its payoff against column 1 is $1+3p$ and against column 2 is $3-3p$. Maximize their minimum. The two lines meet at $p=1/3$, with $v=2$. For column, the row payoffs are $4q$ against row 1 and $3-2q$ against row 2. Equating gives $q=1/2$, also with value 2. Deviations cannot improve either player's payoff.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[x=7cm,y=0.8cm]
+\draw[->] (0,0)--(1.12,0) node[right]{$p$};
+\draw[->] (0,0)--(0,4.6) node[above]{payoff};
+\draw[gray!45] (0,2)--(1,2);
+\draw[navy,dashed] (0,1)--(1,4) node[right]{$1+3p$};
+\draw[teal,dashed] (0,3)--(1,0);
+\node[right,teal] at (0.77,0.69){$3-3p$};
+\draw[very thick,navy] (0,1)--(1/3,2)--(1,0);
+\fill[black] (1/3,2) circle (2.5pt);
+\draw[dotted] (1/3,0)--(1/3,2);
+\node[below] at (1/3,0){$1/3$};
+\node[left] at (0,2){2};
+\node[below] at (1,0){1};
+\end{tikzpicture}
+
+\small Maximizing the lower envelope of two payoff lines.
+\end{center}
+\section{Linear programming and duality}\index{linear programming}
+For row's optimum, choose $p$ and a guaranteed payoff $v$:
+\[
+\max v\quad\text{s.t.}\quad A^Tp\geq v\mathbf 1,
+\quad \mathbf 1^Tp=1,\quad p\geq0.
+\]
+Column solves the dual form
+\[
+\min w\quad\text{s.t.}\quad Aq\leq w\mathbf 1,
+\quad \mathbf 1^Tq=1,\quad q\geq0.
+\]
+Here $v,w$ are unrestricted real numbers. Weak duality follows from $v\le p^TAq\le w$ for any feasible pair. Strong linear-programming duality (see \cite{bvd}) gives equality because both programs are feasible and bounded at their optima. This is one proof of minimax. Complementary slackness implies that every support column has row payoff $v$, every support row likewise, while unsupported actions need not tie.
+\section{Exploitability and certificates}\index{exploitability}
+For a candidate $(p,q)$, write
+\[
+L=\min_j(p^TA)_j,\qquad H=\max_i(Aq)_i.
+\]
+The interval $[L,H]$ contains the true value. Its width bounds the sum of the players' unilateral improvement opportunities. If $L=H$, we have an exact optimality certificate even if we do not know how the strategies were obtained. This is particularly useful when testing approximate iterative solvers.
+\section{General-sum caveat}
+Transforming each player's payoffs by a positive affine map preserves best responses, but one cannot ordinarily replace a general-sum game by a zero-sum matrix. A constant-sum two-player game can be transformed using a shift; otherwise minimizing an opponent's reward may conflict with maximizing one's own.
+\lab{Try \texttt{code/zero\_sum.py}, which computes the maximum of the lower envelope for two-row games and a matching column certificate. Verify $[L,H]$ by matrix multiplication. For a larger matrix implement an LP using an external solver as an optional extension.}
+\section{Exercises}
+\begin{exercise}Find a pure saddle point of $A=\begin{pmatrix}2&4\\1&3\end{pmatrix}$.\end{exercise}
+\begin{exercise}Solve rock-paper-scissors with cyclic payoffs $1,0,-1$.\end{exercise}
+\begin{exercise}Solve $A=\begin{pmatrix}2&-1\\0&1\end{pmatrix}$ using equalizing probabilities.\end{exercise}
+\begin{exercise}Prove that if a pair of strategies achieves $L=H$ then both are optimal.\end{exercise}
+\begin{exercise}Show that adding 7 to all entries changes the value by 7 but leaves the optimal sets unchanged.\end{exercise}
+\begin{exercise}Describe a fixed-payoff game that is not strategically equivalent to a zero-sum game by merely subtracting a constant.\end{exercise}

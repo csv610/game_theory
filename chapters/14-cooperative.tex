@@ -1,0 +1,49 @@
+\chapter{Cooperative Games, the Core, and the Shapley Value}\label{ch:cooperative}
+\section{Coalitions and transferable utility}\index{transferable utility}
+Noncooperative games specify individual strategies. Cooperative transferable-utility (TU) games instead specify what any coalition can achieve together, in units transferable among its members. A characteristic function $v:2^N\to\R$ assigns each coalition a worth, with $v(\emptyset)=0$. The worth is a model of opportunities and commitments, not automatically the sum of payoffs of a noncooperative equilibrium. Superadditivity means $v(S\cup T)\geq v(S)+v(T)$ for disjoint coalitions.
+\section{Stable allocations: the core}
+\begin{definition}\index{core}
+An allocation $x\in\R^n$ is in the core if
+\[
+\sum_{i\in N}x_i=v(N),\qquad
+\sum_{i\in S}x_i\geq v(S)\quad\text{for every }S\subseteq N.
+\]
+\end{definition}
+The first constraint is efficiency; the others prevent any coalition obtaining more total utility by leaving. For TU, if $v(S)>\sum_{i\in S}x_i$, the coalition can divide the excess so that each member strictly improves.
+\begin{example}[A joint laboratory]
+Three researchers each achieve value 2 alone; any pair achieves 5; all three together achieve 9. The allocation $(3,3,3)$ satisfies efficiency and every pair receives 6, above 5. Singles receive at least 2. Hence it lies in the core. An efficient allocation $(6,2,1)$ is not stable: researcher 3 alone can gain 1, and the pair consisting of researchers 2 and 3 can gain $5-3=2$ jointly.
+\end{example}
+\begin{example}[An empty core]
+In a three-person majority game, $v(S)=1$ for any coalition of size at least 2 and 0 otherwise. If a core allocation existed, then $x_1+x_2\geq1$, $x_1+x_3\geq1$, $x_2+x_3\geq1$. Summing implies $2(x_1+x_2+x_3)\geq3$, contradicting efficiency $x_1+x_2+x_3=1$. Coalition-based stability is not guaranteed.
+\end{example}
+\section{The Shapley allocation}\index{Shapley value}
+Shapley's method values the expected marginal contribution when players join in a uniformly random order:
+\[
+\phi_i(v)=\sum_{S\subseteq N\setminus\{i\}}
+\frac{|S|!(n-|S|-1)!}{n!}\,[v(S\cup\{i\})-v(S)].
+\]
+The coefficient is the probability that exactly S precedes i in a uniformly random permutation. There are $|S|!$ orders of predecessors and $(n-|S|-1)!$ of successors.
+\begin{proposition}
+The Shapley value is efficient, symmetric under interchange of equivalent players, assigns zero to null players, and is additive across games.
+\end{proposition}
+\begin{proof}
+For each permutation the marginal contributions telescope to $v(N)-v(\emptyset)=v(N)$. Averaging proves efficiency. Interchanging equivalent players gives a bijection of permutations with equal contributions. A null player contributes zero in every order. Marginal contributions are linear in v, giving additivity.
+\end{proof}
+These axioms characterize the Shapley value uniquely; a proof uses the decomposition of characteristic functions into unanimity games \cite{shapley}.
+\begin{example}[Unequal contributions]
+Take $v(A)=2,v(B)=1,v(C)=0$, $v(AB)=6,v(AC)=4,v(BC)=2,v(ABC)=9$. For A, probabilities are $1/3$ for preceding set empty or BC, and $1/6$ for B or C. Thus
+\[
+\phi_A=\tfrac13(2)+\tfrac16(5)+\tfrac16(4)+\tfrac13(7)=\tfrac92.
+\]
+Likewise $\phi_B=3$ and $\phi_C=3/2$; the sum is 9. Check individual and pair inequalities: $A+B=7.5\geq6$, $A+C=6\geq4$, $B+C=4.5\geq2$; all singletons pass. The allocation lies in the core of this game, but the Shapley value of the majority game is $(1/3,1/3,1/3)$, where the core is empty.
+\end{example}
+\section{Power indices}\index{Shapley--Shubik index}
+In a weighted voting game, a coalition wins if the sum of its weights reaches a quota. Its value is 1 if winning and 0 otherwise. A player is pivotal in a permutation when their addition changes losing to winning; its Shapley--Shubik index is the pivotal probability. The Banzhaf index instead counts swings across subsets and can be normalized by total swings. They answer different stochastic questions. For weights $(3,2,1)$ and quota 4, player A is pivotal in four of six permutations, B and C once each, giving $(2/3,1/6,1/6)$. Power is not necessarily proportional to weight.
+\lab{Use \texttt{shapley} and \texttt{core\_violations} in \texttt{code/coalitions.py}. For up to eight players compute exact allocations. For larger n sample random permutations and compare the estimate to the exact result where feasible.}
+\section{Exercises}
+\begin{exercise}Prove the laboratory game's equal allocation is in the core.\end{exercise}
+\begin{exercise}For two players with $v(1)=2,v(2)=3,v(12)=10$, find the interval of core allocations and both Shapley values.\end{exercise}
+\begin{exercise}Verify all marginal calculations in the unequal-contribution example.\end{exercise}
+\begin{exercise}Compute the pivotal probabilities for weights $(2,1,1)$ and quota 3.\end{exercise}
+\begin{exercise}Show that a coalition whose members together receive less than its value can block a TU allocation.\end{exercise}
+\begin{exercise}Explain the exponential computation cost of direct subset enumeration.\end{exercise}

@@ -1,0 +1,45 @@
+\chapter{Extensive-Form Games and Backward Induction}\label{ch:extensive}
+\section{The tree of decisions}\index{extensive form}
+A strategic form lists complete plans but hides their temporal structure. An extensive form describes a rooted tree of possible histories, feasible actions at each nonterminal node, the player (or chance) who acts there, information sets, and payoffs at terminal nodes. The history is the path from the root. In a perfect-information game all decision nodes are individually distinguishable. Chance branches may have specified probabilities, such as a coin toss; the players do not choose those branches.
+
+A pure strategy assigns one feasible action to every decision node of a player, including those never reached under the strategy profile. An outcome is the terminal history or distribution over terminal histories induced by the plans and chance.
+\section{Credibility}\index{credible threat}
+\begin{example}[A commitment decision]
+An entrant E can stay out or enter. If E stays out, payoffs are $(0,5)$, where E receives the first payoff. If E enters, incumbent I can cut price or accommodate. Cutting price gives $(-2,1)$ and accommodation gives $(3,3)$.
+\begin{center}
+\begin{tikzpicture}[level distance=2cm, sibling distance=5cm,edge from parent/.style={draw,-{Stealth}},every node/.style={font=\small}]
+\node[circle,draw] {E}
+ child {node {$(0,5)$} edge from parent node[left] {Out}}
+ child {node[circle,draw] {I}
+  child[sibling distance=3cm] {node {$(-2,1)$} edge from parent node[left] {Cut}}
+  child[sibling distance=3cm] {node {$(3,3)$} edge from parent node[right] {Accommodate}}
+  edge from parent node[right] {Enter}};
+\end{tikzpicture}
+\end{center}
+At I's node, accommodation is better (3 versus 1). Anticipating it, E enters (3 versus 0). The strategic form also has a Nash equilibrium where E stays out and I threatens cutting price: given that E stays out, I's action is irrelevant; given cutting, E prefers staying out. This equilibrium is sustained by an incredible off-path threat.
+\end{example}
+\section{Subgames and a constructive theorem}\index{backward induction}\index{subgame perfection}
+In perfect information a subtree rooted at any decision node is itself a subgame. With imperfect information a subgame must start at a singleton information set and include all descendants without cutting information sets. A strategy profile is subgame perfect (SPE) if its restriction is a Nash equilibrium in every subgame.
+\begin{theorem}
+Every finite perfect-information game has a pure subgame-perfect equilibrium, obtained by backward induction. If each moving player has a unique best choice at each backward-induction step, the algorithm yields a unique pure SPE.
+\end{theorem}
+\begin{proof}
+At each terminal node use the specified payoff vector. At a chance node take the probability-weighted average of child vectors. At a decision node choose a child vector maximizing the moving player's coordinate. Work upward from the leaves. The selected actions define optimal behavior at every node: induction on remaining tree depth shows no player can improve by changing a continuation plan in any subtree. Ties can be resolved independently in the recursion, and may yield different equilibria.
+\end{proof}
+\section{Stackelberg leadership}\index{Stackelberg competition}
+Return to the Cournot model, but let firm 1 choose $q_1$ before firm 2 observes it and responds. For $0\leq q_1\leq(a-c)/b$, the follower chooses $(a-c-bq_1)/(2b)$. The leader maximizes
+\[
+\pi_1=q_1[a-c-bq_1-b\BR_2(q_1)]
+=\frac{q_1(a-c-bq_1)}2.
+\]
+This concave expression is maximized at $q_1=(a-c)/(2b)$, with $q_2=(a-c)/(4b)$. Beyond $(a-c)/b$, the follower produces zero and the leader earns nonpositive profit, so the interior candidate is globally optimal. In the numerical market of Chapter~\ref{ch:continuous}, quantities are 45 and 22.5, price 32.5 and profits 1012.5 and 506.25. The leader gains relative to the simultaneous Cournot case. First movers do not always benefit: the result relies on observability, binding commitment and downward-sloping follower best responses.
+\section{The one-deviation principle}
+In a finite perfect-information game, a strategy profile is subgame perfect if and only if no player has a profitable one-shot deviation at any decision node given the continuation strategies. In perfect information this follows by considering the last place a profitable alternative plan differs from the candidate and removing deviations working backward. In imperfect information one must respect information sets and beliefs; simply optimizing every hidden node is invalid.
+\lab{Use \texttt{backward} in \texttt{code/dynamic.py} to solve the entry game. Modify the incumbent's cut payoff to 4 and recalculate the equilibrium. Add a chance node after entry and use exact rational probabilities.}
+\section{Exercises}
+\begin{exercise}List all pure plans and pure Nash equilibria of the entry game. Which is subgame perfect?\end{exercise}
+\begin{exercise}Solve the modified entry game with cut payoff $( -2,4)$.\end{exercise}
+\begin{exercise}Find Stackelberg outputs for $a=80,b=2,c=20$.\end{exercise}
+\begin{exercise}Draw a three-move game where the first mover is worse off than moving second. State the payoffs.\end{exercise}
+\begin{exercise}Explain the role of tie breaking in backward induction.\end{exercise}
+\begin{exercise}A player may accept 4 or flip a fair coin for 0 or 10. Solve with linear utility, then utility $\sqrt{x}$.\end{exercise}
