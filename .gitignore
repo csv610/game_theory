@@ -1,0 +1,12 @@
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.idx
+*.ind
+*.ilg
+main.pdf
+__pycache__/
+*.py[cod]
